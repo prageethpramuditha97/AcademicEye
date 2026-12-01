@@ -9,7 +9,11 @@
 * 🟢 You can import this file directly.
 */
 
+export const AssignmentStatus = {
+  Pending: 'Pending',
+  Completed: 'Completed',
+  Refunded: 'Refunded',
+  Success: 'Success'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type AssignmentStatus = (typeof AssignmentStatus)[keyof typeof AssignmentStatus]

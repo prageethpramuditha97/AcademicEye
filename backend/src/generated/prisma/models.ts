@@ -8,4 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Client'
+export type * from './models/Writer'
+export type * from './models/Assignment'
 export type * from './commonInputTypes'
