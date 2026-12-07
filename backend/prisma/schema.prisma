@@ -17,10 +17,11 @@ enum AssignmentStatus {
 
 // Client information
 model Client {
-  id          String       @id @default(uuid())
+  id          String             @id @default(uuid())
   name        String
-  email       String @unique
+  email       String             @unique
   assignments Assignment[]
+  accessCodes ClientAccessCode[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -68,4 +69,52 @@ model Assignment {
   @@index([status])
   @@index([clientId])
   @@index([writerId])
+}
+
+enum StaffRole {
+  MANAGER
+  STAFF
+}
+
+model StaffUser {
+  id           String    @id @default(uuid())
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         StaffRole @default(STAFF)
+  isActive     Boolean   @default(true)
+
+  resetTokens PasswordResetToken[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PasswordResetToken {
+  id          String    @id @default(uuid())
+  tokenHash   String    @unique
+  staffUserId String
+  expiresAt   DateTime
+  usedAt      DateTime?
+
+  staffUser StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@index([staffUserId])
+  @@index([expiresAt])
+}
+
+model ClientAccessCode {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  clientId  String
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([clientId])
+  @@index([expiresAt])
 }

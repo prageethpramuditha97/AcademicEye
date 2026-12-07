@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model Client
@@ -183,6 +183,7 @@ export type ClientWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   assignments?: Prisma.AssignmentListRelationFilter
+  accessCodes?: Prisma.ClientAccessCodeListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
@@ -192,6 +193,7 @@ export type ClientOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   assignments?: Prisma.AssignmentOrderByRelationAggregateInput
+  accessCodes?: Prisma.ClientAccessCodeOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
@@ -204,6 +206,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   assignments?: Prisma.AssignmentListRelationFilter
+  accessCodes?: Prisma.ClientAccessCodeListRelationFilter
 }, "id" | "email">
 
 export type ClientOrderByWithAggregationInput = {
@@ -235,6 +238,7 @@ export type ClientCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.AssignmentCreateNestedManyWithoutClientInput
+  accessCodes?: Prisma.ClientAccessCodeCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
@@ -244,6 +248,7 @@ export type ClientUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClientInput
+  accessCodes?: Prisma.ClientAccessCodeUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientUpdateInput = {
@@ -253,6 +258,7 @@ export type ClientUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.AssignmentUpdateManyWithoutClientNestedInput
+  accessCodes?: Prisma.ClientAccessCodeUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
@@ -262,6 +268,7 @@ export type ClientUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClientNestedInput
+  accessCodes?: Prisma.ClientAccessCodeUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyInput = {
@@ -339,12 +346,27 @@ export type ClientUpdateOneRequiredWithoutAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.ClientUpdateWithoutAssignmentsInput>, Prisma.ClientUncheckedUpdateWithoutAssignmentsInput>
 }
 
+export type ClientCreateNestedOneWithoutAccessCodesInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutAccessCodesInput, Prisma.ClientUncheckedCreateWithoutAccessCodesInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutAccessCodesInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutAccessCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutAccessCodesInput, Prisma.ClientUncheckedCreateWithoutAccessCodesInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutAccessCodesInput
+  upsert?: Prisma.ClientUpsertWithoutAccessCodesInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutAccessCodesInput, Prisma.ClientUpdateWithoutAccessCodesInput>, Prisma.ClientUncheckedUpdateWithoutAccessCodesInput>
+}
+
 export type ClientCreateWithoutAssignmentsInput = {
   id?: string
   name: string
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  accessCodes?: Prisma.ClientAccessCodeCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutAssignmentsInput = {
@@ -353,6 +375,7 @@ export type ClientUncheckedCreateWithoutAssignmentsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  accessCodes?: Prisma.ClientAccessCodeUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutAssignmentsInput = {
@@ -377,6 +400,7 @@ export type ClientUpdateWithoutAssignmentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessCodes?: Prisma.ClientAccessCodeUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutAssignmentsInput = {
@@ -385,6 +409,59 @@ export type ClientUncheckedUpdateWithoutAssignmentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessCodes?: Prisma.ClientAccessCodeUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutAccessCodesInput = {
+  id?: string
+  name: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutAccessCodesInput = {
+  id?: string
+  name: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutAccessCodesInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutAccessCodesInput, Prisma.ClientUncheckedCreateWithoutAccessCodesInput>
+}
+
+export type ClientUpsertWithoutAccessCodesInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutAccessCodesInput, Prisma.ClientUncheckedUpdateWithoutAccessCodesInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutAccessCodesInput, Prisma.ClientUncheckedCreateWithoutAccessCodesInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutAccessCodesInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutAccessCodesInput, Prisma.ClientUncheckedUpdateWithoutAccessCodesInput>
+}
+
+export type ClientUpdateWithoutAccessCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.AssignmentUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutAccessCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClientNestedInput
 }
 
 
@@ -394,10 +471,12 @@ export type ClientUncheckedUpdateWithoutAssignmentsInput = {
 
 export type ClientCountOutputType = {
   assignments: number
+  accessCodes: number
 }
 
 export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | ClientCountOutputTypeCountAssignmentsArgs
+  accessCodes?: boolean | ClientCountOutputTypeCountAccessCodesArgs
 }
 
 /**
@@ -417,6 +496,13 @@ export type ClientCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.AssignmentWhereInput
 }
 
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountAccessCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientAccessCodeWhereInput
+}
+
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -425,6 +511,7 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   assignments?: boolean | Prisma.Client$assignmentsArgs<ExtArgs>
+  accessCodes?: boolean | Prisma.Client$accessCodesArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -455,6 +542,7 @@ export type ClientSelectScalar = {
 export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | Prisma.Client$assignmentsArgs<ExtArgs>
+  accessCodes?: boolean | Prisma.Client$accessCodesArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -464,6 +552,7 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Client"
   objects: {
     assignments: Prisma.$AssignmentPayload<ExtArgs>[]
+    accessCodes: Prisma.$ClientAccessCodePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -866,6 +955,7 @@ readonly fields: ClientFieldRefs;
 export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assignments<T extends Prisma.Client$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accessCodes<T extends Prisma.Client$accessCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$accessCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientAccessCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1314,6 +1404,30 @@ export type Client$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
+}
+
+/**
+ * Client.accessCodes
+ */
+export type Client$accessCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientAccessCode
+   */
+  select?: Prisma.ClientAccessCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientAccessCode
+   */
+  omit?: Prisma.ClientAccessCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientAccessCodeInclude<ExtArgs> | null
+  where?: Prisma.ClientAccessCodeWhereInput
+  orderBy?: Prisma.ClientAccessCodeOrderByWithRelationInput | Prisma.ClientAccessCodeOrderByWithRelationInput[]
+  cursor?: Prisma.ClientAccessCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientAccessCodeScalarFieldEnum | Prisma.ClientAccessCodeScalarFieldEnum[]
 }
 
 /**

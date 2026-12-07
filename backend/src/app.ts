@@ -3,6 +3,8 @@ import cors from "cors";
 import prisma from "./config/prisma";
 import assignmentRoutes from "./routes/assignment.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
+import authRoutes from "./routes/auth.routes";
+import clientRoutes from "./routes/client.routes";
 
 const app = express();
 
@@ -35,4 +37,6 @@ app.get("/api/health", async (req, res) => {
 
 app.use("/api/assignments", assignmentRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/clients", clientRoutes);
 export default app;

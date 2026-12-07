@@ -17,3 +17,11 @@ export const AssignmentStatus = {
 } as const
 
 export type AssignmentStatus = (typeof AssignmentStatus)[keyof typeof AssignmentStatus]
+
+
+export const StaffRole = {
+  MANAGER: 'MANAGER',
+  STAFF: 'STAFF'
+} as const
+
+export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]

@@ -8,7 +8,10 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Client'
-export type * from './models/Writer'
-export type * from './models/Assignment'
-export type * from './commonInputTypes'
+export type * from './models/Client.js'
+export type * from './models/Writer.js'
+export type * from './models/Assignment.js'
+export type * from './models/StaffUser.js'
+export type * from './models/PasswordResetToken.js'
+export type * from './models/ClientAccessCode.js'
+export type * from './commonInputTypes.js'
